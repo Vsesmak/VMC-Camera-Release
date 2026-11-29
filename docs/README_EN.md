@@ -1,8 +1,8 @@
 # VMC (Vseslav Makarov Camera) 8.8
 ### Next-Generation Computational Photography: Hardware Auto-Calibrator, Multi-Sensor Engine & Dual-Corner HUD
 
-[![Release](https://img.shields.io/badge/Release-VMC%208.8%20v98-brightgreen.svg?style=flat-square&logo=github)](https://github.com/Vsesmak/VMC-Camera-Release/releases/tag/v98)
-[![Build](https://img.shields.io/badge/Build-66263640-blue.svg?style=flat-square)](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest)
+[![Release](https://img.shields.io/badge/Release-VMC%208.8%20v99-brightgreen.svg?style=flat-square&logo=github)](https://github.com/Vsesmak/VMC-Camera-Release/releases/tag/v99)
+[![Build](https://img.shields.io/badge/Build-66263641-blue.svg?style=flat-square)](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest)
 [![Android](https://img.shields.io/badge/Android-10--16%20%7C%20arm64--v8a-3DDC84.svg?style=flat-square&logo=android&logoColor=white)](https://developer.android.com)
 [![DSP / NPU](https://img.shields.io/badge/DSP%20%2F%20NPU-Hexagon%20HVX%20%7C%20Sabre%20MTK%20%7C%20Exynos%20%7C%20QNN-E01A22.svg?style=flat-square&logo=qualcomm&logoColor=white)](https://developer.qualcomm.com)
 [![ONNX Runtime](https://img.shields.io/badge/AI%20Runtime-ONNX%20Runtime%201.29.0-005CED.svg?style=flat-square)](https://onnxruntime.ai)
@@ -13,9 +13,9 @@
 [![AutoCalibrator](https://img.shields.io/badge/Calibration-Hardware--First%20Per--Lens-2E7D32.svg?style=flat-square)](#)
 [![License](https://img.shields.io/badge/License-Source--Available-purple.svg?style=flat-square)](../LICENSE)
 
-🌐 **English** | **[Русский](README_RU.md)** · 📋 **[Changelog (v95–v98)](releases/CHANGELOG_v95_to_v98_EN.md)** · 📖 **[Author's Manifesto](WHY_VMC_EN.md)** · 📦 **[Download APKs](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest)**
+🌐 **English** | **[Русский](README_RU.md)** · 📋 **[Changelog (v95–v99)](releases/CHANGELOG_v95_to_v99_EN.md)** · 📖 **[Author's Manifesto](WHY_VMC_EN.md)** · 📦 **[Download APKs](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest)**
 
-**VMC (Vseslav Makarov Camera)** is a high-performance software-hardware computational photography suite for the Android operating system. The project originated as a deep architectural overhaul of the **LMC (Hasli) 8.8 mod (Google Camera 8.8.224 fix by Hasli)** and, through 98 rigorous engineering iterations, evolved into an independent camera platform featuring a hardware-first per-lens auto-calibrator, direct DSP/NPU/MediaTek/Exynos compute addressing, OpenGL ES 3.0 + ARM64 NEON JPEG highlight/vibrance/CA post-processing, and an industry-first dual-corner viewfinder control interface.
+**VMC (Vseslav Makarov Camera)** is a high-performance software-hardware computational photography suite for the Android operating system. The project originated as a deep architectural overhaul of the **LMC (Hasli) 8.8 mod (Google Camera 8.8.224 fix by Hasli)** and, through 99 rigorous engineering iterations, evolved into an independent camera platform featuring a hardware-first per-lens auto-calibrator, direct DSP/NPU/MediaTek/Exynos compute addressing, OpenGL ES 3.0 + ARM64 NEON JPEG highlight/vibrance/LUT/CA post-processing, Windows Aero & PNG watermarks, and an industry-first dual-corner viewfinder control interface.
 
 I really liked how the HDR++ algorithm (#google-camera) worked in the BSG mods (version 5.1). With all due respect to BSG, my own work is inspired by that wonderful era (2018–2020) a time when you could simply install an APK, toggle the HDR+ switch, make a few minor adjustments, and end up with a masterpiece. This is likely due to the tone-mapping model used in Google’s GCam 2 and 3 (#google). It’s striking that photos taken on the latest Google Pixel (#pixel) phones now often look flat and gray, whereas, back in the early days of computational photography, they were remarkable for their depth and color.
 
@@ -283,7 +283,7 @@ Unlike fragile scene-guessing tuners that warp colors based on previous JPEG sho
 
 ## 🚀 Installation & Quick Start
 
-1. Download **`VMC8.8_v98_vmcamera_obf.apk`** (or an OEM-whitelisted package variant: `VMC8.8_v98_snapcam_obf.apk` / `_aweme_obf.apk` / `_qcamera3_obf.apk` for Realme/OPPO/OnePlus, `_ruler_obf.apk` / `_scan3d_obf.apk` for Samsung, or `_glens_obf.apk`) from [Releases](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest).
+1. Download **`VMC8.8_v99_vmcamera_obf.apk`** (or an OEM-whitelisted package variant: `VMC8.8_v99_snapcam_obf.apk` / `_aweme_obf.apk` / `_qcamera3_obf.apk` for Realme/OPPO/OnePlus, `_ruler_obf.apk` / `_scan3d_obf.apk` for Samsung, or `_glens_obf.apk`) from [Releases](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest).
 2. Install the APK on your device (package `com.google.android.vmcamera` installs alongside existing GCam ports without conflict).
 3. Grant required permissions (Camera, Microphone, Location, Storage).
 4. Copy XML profiles from `configs/` to `/sdcard/LMC8.8/` on your device's internal storage.
@@ -311,7 +311,7 @@ The **VMC (Vseslav Makarov Camera)** software suite is distributed under a **Pro
        * Parametric exposure bracketing engine paired with real-time Gyroscope + OIS Handheld vs. Tripod shutter protection (`33–50 ms` handheld guard) and unblocked Shasta daylight shadow fusion;
        * In-viewfinder configuration manager (`AI Dynamic`, `Leica Classic`, `FilmStyle 5.1`, `Hardware Auto`, custom XML) and complete **12-language `HudI18n` + `menu_i18n`** system-language synchronization (`ru, uk, be, en, zh, hi, fr, de, ja, es, it, pt`).
    * **Hardware-First Per-Lens AutoCalibrator** (5-step physical lens profiling across 429 Mobile Noise / 45 Mobile Color models, dynamic Camera2 `4:3` picture size resolution, `>=108 MP` RAW ring-buffer guard, `<4 MP` stub filtering, `>1` sharpness preservation, `onConfigureFailed` OpMode quarantine, per-lens ON/OFF switches, and cached cold-start fast path).
-   * **OpenGL ES 3.0 Pbuffer Shader + ARM64 NEON JPEG Post-Processing Engine (`libmakcam_turbojpeg.so`)** (GPU-offloaded Soft-Highlight Knee `> 212`, Chroma-Gated Vibrance protecting greys/skin tones, Cupertino SmartTone, Adobe-style radial Chromatic Aberration & purple/green defringing, 3×3 9-in-1 superpixel binning, APP2 ICC preservation, and lossless Huffman optimization).
+   * **OpenGL ES 3.0 Pbuffer Shader + ARM64 NEON JPEG Post-Processing Engine (`libmakcam_turbojpeg.so`)** (GPU-offloaded Soft-Highlight Knee `> 212`, Chroma-Gated Vibrance protecting greys/skin tones, Cupertino SmartTone, 3D `.cube` / PNG HaldCLUT LUT blending, Windows Aero / custom PNG watermarks with 0–100% opacity, edge-aware `|ΔY|` Chromatic Aberration defringing, post-`FinishRaw` `16:9` aspect crop, 3×3 9-in-1 superpixel binning, APP2 ICC preservation, and lossless Huffman optimization).
    * **MediaTek & Exynos Sabre Runtime Auto-Patch Engine** (`pref_exynosfix_key=-1` across all lens slots, RAW16 bit-depth NOP + Bayer GL unlock) and **Multi-Gen Hexagon FastRPC (Android 10 SDK 29–Android 16) / QNN HTP NPU Dispatch**.
    * **Integrated multi-step and continuous physical aperture switcher**.
 4. **Prior Art & Legal Priority:** The public commit history, releases, and cryptographic signatures in this repository constitute legally verifiable Prior Art under the Berne Convention and WIPO intellectual property treaties.
