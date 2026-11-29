@@ -1,8 +1,8 @@
 # VMC (Vseslav Makarov Camera) 8.8
 ### Вычислительная фотография нового поколения: аппаратный автокалибратор, мульти-сенсорный движок и Dual-Corner HUD
 
-[![Release](https://img.shields.io/badge/Release-VMC%208.8%20v99-brightgreen.svg?style=flat-square&logo=github)](https://github.com/Vsesmak/VMC-Camera-Release/releases/tag/v99)
-[![Build](https://img.shields.io/badge/Build-66263641-blue.svg?style=flat-square)](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest)
+[![Release](https://img.shields.io/badge/Release-VMC%208.8%20v99fix-brightgreen.svg?style=flat-square&logo=github)](https://github.com/Vsesmak/VMC-Camera-Release/releases/tag/v99fix)
+[![Build](https://img.shields.io/badge/Build-66263642-blue.svg?style=flat-square)](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest)
 [![Android](https://img.shields.io/badge/Android-10--16%20%7C%20arm64--v8a-3DDC84.svg?style=flat-square&logo=android&logoColor=white)](https://developer.android.com)
 [![DSP / NPU](https://img.shields.io/badge/DSP%20%2F%20NPU-Hexagon%20HVX%20%7C%20Sabre%20MTK%20%7C%20Exynos%20%7C%20QNN-E01A22.svg?style=flat-square&logo=qualcomm&logoColor=white)](https://developer.qualcomm.com)
 [![ONNX Runtime](https://img.shields.io/badge/AI%20Runtime-ONNX%20Runtime%201.29.0-005CED.svg?style=flat-square)](https://onnxruntime.ai)
@@ -13,7 +13,7 @@
 [![AutoCalibrator](https://img.shields.io/badge/Calibration-Hardware--First%20Per--Lens-2E7D32.svg?style=flat-square)](#)
 [![License](https://img.shields.io/badge/License-Source--Available-purple.svg?style=flat-square)](../LICENSE)
 
-🌐 **[English](../README.md)** | **Русский** · 📋 **[Changelog (v95–v99)](releases/CHANGELOG_v95_to_v99.md)** · 📖 **[Манифест автора](WHY_VMC.md)** · 📦 **[Скачать APK](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest)**
+🌐 **[English](../README.md)** | **Русский** · 📋 **[Changelog (v95–v99fix)](releases/CHANGELOG_v95_to_v99fix.md)** · 📖 **[Манифест автора](WHY_VMC.md)** · 📦 **[Скачать APK](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest)**
 
 **VMC (Vseslav Makarov Camera)** — высокопроизводительный программно-аппаратный комплекс мобильной фотографии для операционной системы Android. Проект зародился как глубокая переработка оригинального мода **LMC (Hasli) 8.8 (Google Camera 8.8.224 fix от Hasli)** и за 99 итераций инженерной разработки эволюционировал в самостоятельную камерную платформу с аппаратным пообъективным автокалибратором, поддержкой Qualcomm HVX / QNN HTP / MediaTek Sabre MTK / Samsung Exynos Sabre, потоковым OpenGL ES 3.0 GPU-шейдером и ARM64 NEON-обработкой светов/цвета/LUT/ХА в JPEG, водяными знаками Windows Aero / Custom PNG и уникальным двухугольным интерфейсом управления прямо в видоискателе.
 
@@ -283,7 +283,7 @@ flowchart TD
 
 ## 🚀 Установка и быстрый старт
 
-1. Скачайте файл **`VMC8.8_v99_vmcamera_obf.apk`** (или пакет для разблокировки AUX на Realme/OPPO/OnePlus — `_snapcam_obf` / `_aweme_obf` / `_qcamera3_obf`, для Samsung — `_ruler_obf` / `_scan3d_obf`, а также `_glens_obf`) со страницы [Releases](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest).
+1. Скачайте файл **`VMC8.8_v99fix_obf.apk`** (или пакет для разблокировки AUX на Realme/OPPO/OnePlus — `_snapcam_obf` / `_aweme_obf` / `_qcamera3_obf`, для Samsung — `_ruler_obf` / `_scan3d_obf`, а также `_glens_obf`) со страницы [Releases](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest).
 2. Установите APK на смартфон (пакет `com.google.android.vmcamera` устанавливается независимо и не конфликтует с другими версиями GCam).
 3. Предоставьте все запрашиваемые разрешения (Камера, Микрофон, Местоположение, Хранилище).
 4. Скопируйте XML-конфигурации из папки `configs/` в директорию `/sdcard/LMC8.8/` на внутренней памяти телефона.
