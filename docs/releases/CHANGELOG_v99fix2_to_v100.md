@@ -10,7 +10,8 @@
   - Перекрыты утечки в `enhanceSystemColorMatrix()`, `AutoHighlightPatch.load()` и `HdrStatus.useWideMergeFallback()` при выключенном автокалибраторе.
   - Восстановлены модели шума (`#204 IMX686`, `#329 S5K3M5`, `#399 OV13B10`, `#276 GC02M1`), `AWB = 19`, `Sabre Wide = 1`, возвращена резкость в XML-профилях (`ai.xml`, `classic.xml`, `film.xml`, `ai_gc51.xml`).
 - **Диафрагма по тапу (`ApertureSwitcher` + `DeviceSetup` + `HdrStatus`):**
-  - Динамический опрос `LENS_INFO_AVAILABLE_APERTURES` (с фолбэком 9 ступеней на `aurora`), тап-цикл `f/Auto → f/Def → f_min → 2 промежуточных → f_max → f/Auto`, слайдер на удержание и работа с любым ID с переменной диафрагмой.
+  - Динамический опрос `LENS_INFO_AVAILABLE_APERTURES` (с фолбэком 9 ступеней на `aurora`), тап-цикл `f/Auto → f/Def → f_min → 2 промежуточных → f_max → f/Auto`, слайдер на удержание и работа с любым ID с переменной диафрагмой (физическое переключение `aurora` через Pro-сессию запланировано в `v101`).
 - **Пайплайн JPEG / ACES / AgX / HUD / UI / Android 10:**
   - Однопроходное кодирование TurboJPEG (`Q=97`), NEON Rec.709, шейдеры `ACES` и `AgX`, вынос истории в `shots_history.json` и `last_shot.txt`.
-  - Поворот HUD по датчику с гистерезисом ±30°, настройка вертикального сдвига `Cut Display` (`0 / 56 / 76 / 96 dp`), отступ панели над зумом, `EV 0.0`, 1-тап галерея `FileProvider`, `camera.gpu_sampled_image = false`, префикс `IMG_`, фиксы SDK 29 / `a56x` / `PD2464`.
+  - Валидатор `DeviceSetup.isValidHexPatch()` + `clearStalePatchedLibsOnUpdate()` в `LibPatcher` (устраняет чёрные снимки при десятичных float-ключах вроде `0.28`/`1.08`).
+  - Поворот HUD по датчику с гистерезисом ±30°, настройка вертикального сдвига `Cut Display` (`0 / 56 / 76 / 96 dp`), отступ нижней левой панели по `MarginStart` + `viewfinder_frame` без захода на боковую полосу и над зумом, `EV 0.0`, 1-тап галерея `FileProvider`, `camera.gpu_sampled_image = false`, префикс `IMG_`, фиксы SDK 29 / `a56x` / `PD2464`.

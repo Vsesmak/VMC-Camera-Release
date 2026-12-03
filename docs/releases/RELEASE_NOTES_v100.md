@@ -3,7 +3,7 @@
 🌐 **[English](RELEASE_NOTES_v100_EN.md)** | **Русский**
 
 **Версия:** `VMC 8.8 v100` (`versionCode: 66263644`)  
-**Дата:** 3 декабря 2026
+**Дата:** 4 декабря 2026
 
 ---
 
@@ -24,25 +24,26 @@
 ### 3. Универсальная смена диафрагмы по тапу (`ApertureSwitcher`)
 - **Динамические ступени под любой поддерживаемый сенсор:** `DeviceSetup.getAvailableApertures()` читает `LENS_INFO_AVAILABLE_APERTURES` (с 9-ступенчатым фолбэком `{1.63..4.0}` для `aurora`).
 - **Цикл по тапу:** `Авто (f/Auto)` → `По умолчанию (f/Def)` → самая открытая → промежуточная 1 → промежуточная 2 → самая закрытая → снова `f/Auto`.
-- По долгому тапу открывается ползунок по всем доступным значениям конкретной камеры; в `HdrStatus.applyDistortion()` снято ограничение только `ID 0`.
+- По долгому тапу открывается ползунок по всем доступным значениям конкретной камеры; в `HdrStatus.applyDistortion()` снято ограничение только `ID 0`. Примечание по Xiaomi 14 Ultra (`aurora`): доработка физического срабатывания лепестков через режим Pro-сессии перенесена на **`v101`**.
 
 ### 4. Графика, тонмапы ACES / AgX, один проход JPEG и UI/совместимость `v100`
 - **Однопроходный конвейер TurboJPEG + ACES/AgX:** прямое кодирование из RAW RGB/YUV в один JPEG без промежуточного пересжатия (`Q=97` по умолчанию), ускоренное NEON (вариант 3) и Rec.709, плюс кинематографические кривые **`ACES`** (AMPAS / Krzysztof Narkowicz, Apache-2.0) и **`AgX`** (Troy Sobotka, MIT) через GLES 3.0 и NEON; вынесена история многокадровых серий в `shots_history.json` + короткая сводка `last_shot.txt`.
+- **Защита `LibPatcher` от десятичных float-строк (фикс «чёрного квадрата»):** добавлена проверка `DeviceSetup.isValidHexPatch()` в `LibPatcher.setValueHex` / `setValueHexToo` и очистка устаревшего кэша `libpatched_jni*.so` при обновлении `versionCode` (`clearStalePatchedLibsOnUpdate`), предотвращающая повреждение ARM64-инструкций `FMOV` при XML-ключах вида `0.28`/`1.08` (подтверждено на `MakCam_X14Ultra_Dynamic_v1.xml`).
 - **`EV 0.0`, переключатели и цвета `9.x`:** базовая поправка `0.0 EV` (`0z`), исправление синхронизации `HDRNet`, изоляция `LibPatcher` (`libpatched_jni_<camId>.so`), работа пресетов тонмапа `GCam 9.x` с синхронизацией гаммы `P3/sRGB`.
-- **HUD, вырез дисплея, галерея и стабильность:** независимый от системного автоповорота разворот HUD по датчику с гистерезисом ±30°, настраиваемый вертикальный сдвиг видоискателя `Cut Display` (`0 / 56 / 76 / 96 dp`), точный отступ панели над зумом, 1-тап открытие галереи (`FileProvider`, префикс `IMG_`), `camera.gpu_sampled_image = false` по умолчанию, исправления Android 10 (SDK 29) и совместимости Vivo/Galaxy A56.
+- **HUD, вырез дисплея, галерея и стабильность:** независимый от системного автоповорота разворот HUD по датчику с гистерезисом ±30°, настраиваемый вертикальный сдвиг видоискателя `Cut Display` (`0 / 56 / 76 / 96 dp`), точный отступ нижней левой панели (`MarginStart` + `OnLayoutChangeListener` на `viewfinder_frame` без наезда на боковую шторку) и её позиционирование над зумом, 1-тап открытие галереи (`FileProvider`, префикс `IMG_`), `camera.gpu_sampled_image = false` по умолчанию, исправления Android 10 (SDK 29) и совместимости Vivo/Galaxy A56.
 
 ---
 
 ## Сборка и пакеты (7 OEM Package IDs)
 
-Все 7 обфусцированных APK подписаны единым сертификатом (`SHA-256: 1e08a903aef9c3a721510b64ec764d01d3d094eb954161b62544ea8f187b5953`), выровнены под 16 КБ страницы (`zipalign -c -P 16 4`), размер каждого — `338 996 232` байт (`versionCode: 66263644`):
+Все 7 обфусцированных APK подписаны единым сертификатом (`SHA-256: 1e08a903aef9c3a721510b64ec764d01d3d094eb954161b62544ea8f187b5953`), выровнены под 16 КБ страницы (`zipalign -c -P 16 4`), размер каждого — `339 000 328` байт (`versionCode: 66263644`):
 
 | Файл APK | Package ID | Назначение | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| `VMC8.8_v100_obf.apk` | `com.google.android.vmcamera` | Основной пакет (обновление прошлых сборок VMC) | `8546E2E95B3A6CACC89238B04E2C59F5366F246B1316F38E32EBDD049F204620` |
-| `VMC8.8_v100_snapcam_obf.apk` | `org.codeaurora.snapcam` | Xiaomi, POCO, Redmi, ASUS, Motorola | `818B7ECB3A34A8724B622BA027C106A2EFCC7A1A1565E56C78579B344D218F76` |
-| `VMC8.8_v100_aweme_obf.apk` | `com.ss.android.ugc.aweme` | Realme, OPPO, OnePlus (ColorOS / RealmeUI AUX) | `031C1ECC3B50F3A89FFE34A242DDE44BDA196D668A9DF7ED78F5B063B1FDB80F` |
-| `VMC8.8_v100_qcamera3_obf.apk` | `org.codeaurora.qcamera3` | Snapdragon-устройства с белым списком `qcamera3` | `035557AF530D630E22F6535EEC799B0D4BE73F063E017738E1B3458062DF5A6C` |
-| `VMC8.8_v100_ruler_obf.apk` | `com.samsung.android.ruler` | Samsung Galaxy (OneUI AUX) | `12C6A43A8810EA603FA130F32D7D52A0D177B2AC381D22F09D351AD30BE46FB9` |
-| `VMC8.8_v100_scan3d_obf.apk` | `com.samsung.android.scan3d` | Samsung Galaxy (альтернативный AUX ID) | `5B9ED60B1DD168FAF865664B985DFDE9776B920CD686D777AF7B13F2D2BF76EE` |
-| `VMC8.8_v100_glens_obf.apk` | `com.google.android.GoogleCameraEng` | Google Pixel и чистый AOSP | `727D5B5FF73F8CEDA2C4AFEF8836F690B35B879A4422C6E46CFE5E5D3C7B6BC3` |
+| `VMC8.8_v100_obf.apk` | `com.google.android.vmcamera` | Основной пакет (обновление прошлых сборок VMC) | `F61B0909C09934D6510BA92866580EB0E286AA7CBF1744EC922AA426D39642BD` |
+| `VMC8.8_v100_snapcam_obf.apk` | `org.codeaurora.snapcam` | Xiaomi, POCO, Redmi, ASUS, Motorola | `E5E7335A0AFC870D3CF49CEF96F8DA1CFED89FCB89A4D854DA18D47B7BE330D5` |
+| `VMC8.8_v100_aweme_obf.apk` | `com.ss.android.ugc.aweme` | Realme, OPPO, OnePlus (ColorOS / RealmeUI AUX) | `D3042598E73FEE669AB8ECDE70427EA88558F02542BB58A8DE11E6D96EDD141E` |
+| `VMC8.8_v100_qcamera3_obf.apk` | `org.codeaurora.qcamera3` | Snapdragon-устройства с белым списком `qcamera3` | `45073CFD6BFD581E439F2E76198140F703F9F84D66E66691BBACF6AA73E56969` |
+| `VMC8.8_v100_ruler_obf.apk` | `com.samsung.android.ruler` | Samsung Galaxy (OneUI AUX) | `936C0C310F2F755995DF006E87EFCE23F84C49C355E20E0A77A9FC10C8F5375A` |
+| `VMC8.8_v100_scan3d_obf.apk` | `com.samsung.android.scan3d` | Samsung Galaxy (альтернативный AUX ID) | `63C0E31AF118538E82655785A2E7E35977B5B628582B8CCECCC96BE4F1446E46` |
+| `VMC8.8_v100_glens_obf.apk` | `com.google.android.GoogleCameraEng` | Google Pixel и чистый AOSP | `3E2AF953F3BAA306A2F57005E12359A069A0C4DCB1210B3BA0FBA995B1BC8AD4` |

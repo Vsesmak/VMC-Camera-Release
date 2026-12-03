@@ -3,7 +3,7 @@
 🌐 **English** | **[Русский](RELEASE_NOTES_v100.md)**
 
 **Version:** `VMC 8.8 v100` (`versionCode: 66263644`)  
-**Date:** December 3, 2026
+**Date:** December 4, 2026
 
 ---
 
@@ -23,25 +23,26 @@
 ### 3. Universal Tap-to-Cycle Variable Aperture (`ApertureSwitcher`)
 - **Dynamic Per-Sensor Hardware Support:** Queries `CameraCharacteristics.LENS_INFO_AVAILABLE_APERTURES` dynamically via `DeviceSetup.getAvailableApertures(cameraId)` (with `aurora` 9-stop `{1.63..4.0}` fallback).
 - **Tap Cycle:** `Auto (f/Auto)` → `Default (f/Def)` → widest → intermediate 1 → intermediate 2 → narrowest → `Auto`.
-- Long-press shows a slider across all physical f-stops supported by the active sensor; removed `"0".equals(id)` hardcoding in `HdrStatus.applyDistortion()`.
+- Long-press shows a slider across all physical f-stops supported by the active sensor; removed `"0".equals(id)` hardcoding in `HdrStatus.applyDistortion()`. Note for Xiaomi 14 Ultra (`aurora`): dedicated physical aperture actuation via Pro-session routing is deferred to **`v101`**.
 
 ### 4. Single-Pass TurboJPEG + ACES/AgX, EV, UI & Compatibility Queue (`v100`)
 - **Single-Pass RGB/YUV Encoding, NEON & ACES/AgX:** Eliminated double/triple JPEG recompression (`Q=97` default), added vectorized NEON Rec.709 color path plus **`ACES`** (AMPAS / Krzysztof Narkowicz, Apache-2.0) and **`AgX`** (Troy Sobotka, MIT) tonemaps via GLES 3.0 & NEON, and split burst history into `shots_history.json` + concise `last_shot.txt`.
+- **`LibPatcher` Decimal-String Hex Guard (Black-Frame Fix):** Added `DeviceSetup.isValidHexPatch()` guards in `LibPatcher.setValueHex` / `setValueHexToo` plus `clearStalePatchedLibsOnUpdate()`, preventing XML decimal floats such as `0.28`/`1.08` from overwriting ARM64 `FMOV` instructions and causing solid black images (verified with `MakCam_X14Ultra_Dynamic_v1.xml`).
 - **EV `0.0`, Switchers & GCam `9.x` Gamut Sync:** Unified `0.0 EV` baseline (`0z`), preserved `HDRNet`, isolated `LibPatcher` per camera (`libpatched_jni_<camId>.so`), and fixed `GCam 9.x` tonemap presets with `P3/sRGB` gamut sync (`0ad #1-#5`).
-- **HUD, Cut Display, Gallery & Android 10+ Stability:** Sensor-driven dual-corner HUD rotation with `±30°` hysteresis, configurable `Cut Display` viewfinder vertical offset (`0 / 56 / 76 / 96 dp`), dynamic controls bar spacing above zoom pills, 1-tap `FileProvider` MIUI gallery launch with `IMG_` prefix (`0ac`/`0ah`), `camera.gpu_sampled_image = false` default, and Android 10 SDK 29 / Vivo / Galaxy A56 crash fixes (`0ae`).
+- **HUD, Cut Display, Gallery & Android 10+ Stability:** Sensor-driven dual-corner HUD rotation with `±30°` hysteresis, configurable `Cut Display` viewfinder vertical offset (`0 / 56 / 76 / 96 dp`), bottom-left controls bar `MarginStart` + `viewfinder_frame` layout listener + dynamic zoom spacing (fixing sidebar overlap), 1-tap `FileProvider` MIUI gallery launch with `IMG_` prefix (`0ac`/`0ah`), `camera.gpu_sampled_image = false` default, and Android 10 SDK 29 / Vivo / Galaxy A56 crash fixes (`0ae`).
 
 ---
 
 ## Verified Builds & Packages (7 OEM Package IDs)
 
-All 7 R8-obfuscated APKs are signed with the same certificate (`SHA-256: 1e08a903aef9c3a721510b64ec764d01d3d094eb954161b62544ea8f187b5953`), 16 KB page-aligned (`zipalign -c -P 16 4`), `338,996,232` bytes each (`versionCode: 66263644`):
+All 7 R8-obfuscated APKs are signed with the same certificate (`SHA-256: 1e08a903aef9c3a721510b64ec764d01d3d094eb954161b62544ea8f187b5953`), 16 KB page-aligned (`zipalign -c -P 16 4`), `339,000,328` bytes each (`versionCode: 66263644`):
 
 | APK File | Package ID | Target Devices | SHA-256 |
 | :--- | :--- | :--- | :--- |
-| `VMC8.8_v100_obf.apk` | `com.google.android.vmcamera` | Primary package (updates existing VMC installs) | `8546E2E95B3A6CACC89238B04E2C59F5366F246B1316F38E32EBDD049F204620` |
-| `VMC8.8_v100_snapcam_obf.apk` | `org.codeaurora.snapcam` | Xiaomi, POCO, Redmi, ASUS, Motorola | `818B7ECB3A34A8724B622BA027C106A2EFCC7A1A1565E56C78579B344D218F76` |
-| `VMC8.8_v100_aweme_obf.apk` | `com.ss.android.ugc.aweme` | Realme, OPPO, OnePlus (ColorOS / RealmeUI AUX) | `031C1ECC3B50F3A89FFE34A242DDE44BDA196D668A9DF7ED78F5B063B1FDB80F` |
-| `VMC8.8_v100_qcamera3_obf.apk` | `org.codeaurora.qcamera3` | Snapdragon devices whitelisting `qcamera3` | `035557AF530D630E22F6535EEC799B0D4BE73F063E017738E1B3458062DF5A6C` |
-| `VMC8.8_v100_ruler_obf.apk` | `com.samsung.android.ruler` | Samsung Galaxy (OneUI AUX) | `12C6A43A8810EA603FA130F32D7D52A0D177B2AC381D22F09D351AD30BE46FB9` |
-| `VMC8.8_v100_scan3d_obf.apk` | `com.samsung.android.scan3d` | Samsung Galaxy (alternative AUX ID) | `5B9ED60B1DD168FAF865664B985DFDE9776B920CD686D777AF7B13F2D2BF76EE` |
-| `VMC8.8_v100_glens_obf.apk` | `com.google.android.GoogleCameraEng` | Google Pixel & clean AOSP | `727D5B5FF73F8CEDA2C4AFEF8836F690B35B879A4422C6E46CFE5E5D3C7B6BC3` |
+| `VMC8.8_v100_obf.apk` | `com.google.android.vmcamera` | Primary package (updates existing VMC installs) | `F61B0909C09934D6510BA92866580EB0E286AA7CBF1744EC922AA426D39642BD` |
+| `VMC8.8_v100_snapcam_obf.apk` | `org.codeaurora.snapcam` | Xiaomi, POCO, Redmi, ASUS, Motorola | `E5E7335A0AFC870D3CF49CEF96F8DA1CFED89FCB89A4D854DA18D47B7BE330D5` |
+| `VMC8.8_v100_aweme_obf.apk` | `com.ss.android.ugc.aweme` | Realme, OPPO, OnePlus (ColorOS / RealmeUI AUX) | `D3042598E73FEE669AB8ECDE70427EA88558F02542BB58A8DE11E6D96EDD141E` |
+| `VMC8.8_v100_qcamera3_obf.apk` | `org.codeaurora.qcamera3` | Snapdragon devices whitelisting `qcamera3` | `45073CFD6BFD581E439F2E76198140F703F9F84D66E66691BBACF6AA73E56969` |
+| `VMC8.8_v100_ruler_obf.apk` | `com.samsung.android.ruler` | Samsung Galaxy (OneUI AUX) | `936C0C310F2F755995DF006E87EFCE23F84C49C355E20E0A77A9FC10C8F5375A` |
+| `VMC8.8_v100_scan3d_obf.apk` | `com.samsung.android.scan3d` | Samsung Galaxy (alternative AUX ID) | `63C0E31AF118538E82655785A2E7E35977B5B628582B8CCECCC96BE4F1446E46` |
+| `VMC8.8_v100_glens_obf.apk` | `com.google.android.GoogleCameraEng` | Google Pixel & clean AOSP | `3E2AF953F3BAA306A2F57005E12359A069A0C4DCB1210B3BA0FBA995B1BC8AD4` |

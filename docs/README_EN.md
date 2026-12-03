@@ -1,8 +1,8 @@
 # VMC (Vseslav Makarov Camera) 8.8
 ### Next-Generation Computational Photography: Hardware Auto-Calibrator, Multi-Sensor Engine & Dual-Corner HUD
 
-[![Release](https://img.shields.io/badge/Release-VMC%208.8%20v99fix-brightgreen.svg?style=flat-square&logo=github)](https://github.com/Vsesmak/VMC-Camera-Release/releases/tag/v99fix)
-[![Build](https://img.shields.io/badge/Build-66263642-blue.svg?style=flat-square)](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest)
+[![Release](https://img.shields.io/badge/Release-VMC%208.8%20v100-brightgreen.svg?style=flat-square&logo=github)](https://github.com/Vsesmak/VMC-Camera-Release/releases/tag/v100)
+[![Build](https://img.shields.io/badge/Build-66263644-blue.svg?style=flat-square)](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest)
 [![Android](https://img.shields.io/badge/Android-10--16%20%7C%20arm64--v8a-3DDC84.svg?style=flat-square&logo=android&logoColor=white)](https://developer.android.com)
 [![DSP / NPU](https://img.shields.io/badge/DSP%20%2F%20NPU-Hexagon%20HVX%20%7C%20Sabre%20MTK%20%7C%20Exynos%20%7C%20QNN-E01A22.svg?style=flat-square&logo=qualcomm&logoColor=white)](https://developer.qualcomm.com)
 [![ONNX Runtime](https://img.shields.io/badge/AI%20Runtime-ONNX%20Runtime%201.29.0-005CED.svg?style=flat-square)](https://onnxruntime.ai)
@@ -13,9 +13,9 @@
 [![AutoCalibrator](https://img.shields.io/badge/Calibration-Hardware--First%20Per--Lens-2E7D32.svg?style=flat-square)](#)
 [![License](https://img.shields.io/badge/License-Source--Available-purple.svg?style=flat-square)](../LICENSE)
 
-🌐 **English** | **[Русский](README_RU.md)** · 📋 **[Changelog (v95–v99fix)](releases/CHANGELOG_v95_to_v99fix_EN.md)** · 📖 **[Author's Manifesto](WHY_VMC_EN.md)** · 📦 **[Download APKs](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest)**
+🌐 **English** | **[Русский](README_RU.md)** · 📋 **[Changelog (v99fix2–v100)](releases/CHANGELOG_v99fix2_to_v100_EN.md)** · 📖 **[Author's Manifesto](WHY_VMC_EN.md)** · 📦 **[Download APKs](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest)**
 
-**VMC (Vseslav Makarov Camera)** is a high-performance software-hardware computational photography suite for the Android operating system. The project originated as a deep architectural overhaul of the **LMC (Hasli) 8.8 mod (Google Camera 8.8.224 fix by Hasli)** and, through 99 rigorous engineering iterations, evolved into an independent camera platform featuring a hardware-first per-lens auto-calibrator, direct DSP/NPU/MediaTek/Exynos compute addressing, OpenGL ES 3.0 + ARM64 NEON JPEG highlight/vibrance/LUT/CA post-processing, Windows Aero & PNG watermarks, and an industry-first dual-corner viewfinder control interface.
+**VMC (Vseslav Makarov Camera)** is a high-performance software-hardware computational photography suite for the Android operating system. The project originated as a deep architectural overhaul of the **LMC (Hasli) 8.8 mod (Google Camera 8.8.224 fix by Hasli)** and, through 100 rigorous engineering iterations, evolved into an independent camera platform featuring a hardware-first per-lens auto-calibrator, direct DSP/NPU/MediaTek/Exynos compute addressing, single-pass TurboJPEG 3.2.1 + OpenGL ES 3.0 + ARM64 NEON (`ACES` / `AgX` / highlight / vibrance / LUT / CA) post-processing, Windows Aero & PNG watermarks, and an industry-first dual-corner viewfinder control interface.
 
 I really liked how the HDR++ algorithm (#google-camera) worked in the BSG mods (version 5.1). With all due respect to BSG, my own work is inspired by that wonderful era (2018–2020) a time when you could simply install an APK, toggle the HDR+ switch, make a few minor adjustments, and end up with a masterpiece. This is likely due to the tone-mapping model used in Google’s GCam 2 and 3 (#google). It’s striking that photos taken on the latest Google Pixel (#pixel) phones now often look flat and gray, whereas, back in the early days of computational photography, they were remarkable for their depth and color.
 
@@ -283,7 +283,7 @@ Unlike fragile scene-guessing tuners that warp colors based on previous JPEG sho
 
 ## 🚀 Installation & Quick Start
 
-1. Download **`VMC8.8_v99fix_obf.apk`** (or an OEM-whitelisted package variant: `VMC8.8_v99fix_snapcam_obf.apk` / `_aweme_obf.apk` / `_qcamera3_obf.apk` for Realme/OPPO/OnePlus, `_ruler_obf.apk` / `_scan3d_obf.apk` for Samsung, or `_glens_obf.apk`) from [Releases](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest).
+1. Download **`VMC8.8_v100_obf.apk`** (or an OEM-whitelisted package variant: `VMC8.8_v100_snapcam_obf.apk` / `_aweme_obf.apk` / `_qcamera3_obf.apk` for Realme/OPPO/OnePlus, `_ruler_obf.apk` / `_scan3d_obf.apk` for Samsung, or `_glens_obf.apk`) from [Releases](https://github.com/Vsesmak/VMC-Camera-Release/releases/latest).
 2. Install the APK on your device (package `com.google.android.vmcamera` installs alongside existing GCam ports without conflict).
 3. Grant required permissions (Camera, Microphone, Location, Storage).
 4. Copy XML profiles from `configs/` to `/sdcard/LMC8.8/` on your device's internal storage.
